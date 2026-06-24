@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- 🟡 EDIT: Judul tab browser -->
+    <title>Gudang Lemon Love — Gudang & Olahan Minuman Lemon Segar</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        lemon: {
+                            50:  '#FFFDF5',
+                            100: '#FFF9E0',
+                            200: '#FFF0B8',
+                            300: '#FFE580',
+                            400: '#FFD54F',
+                            500: '#FFC107',
+                            600: '#F9A825',
+                            700: '#F57F17',
+                            800: '#E65100',
+                            900: '#BF360C',
+                        },
+                        lime: {
+                            50:  '#F0FFF0',
+                            100: '#E8F5E9',
+                            200: '#C8E6C9',
+                            300: '#A5D6A7',
+                            400: '#66BB6A',
+                            500: '#43A047',
+                            600: '#2E7D32',
+                        },
+                        fresh: {
+                            50:  '#F7FFF4',
+                            100: '#E8FCE8',
+                            200: '#D4F7D4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { -webkit-font-smoothing: antialiased; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FFFDF5; }
+        ::-webkit-scrollbar-thumb { background: #FFD54F; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FFC107; }
+
+        .hero-bg {
+            background: linear-gradient(160deg, #FFFDF5 0%, #FFF9E0 20%, #E8FCE8 50%, #FFF0B8 80%, #F0FFF0 100%);
+        }
+        .fresh-gradient {
+            background: linear-gradient(135deg, #FFF9E0 0%, #E8FCE8 50%, #FFFDF5 100%);
+        }
+        .zesty-gradient {
+            background: linear-gradient(135deg, #FFC107 100%, #FFC107 100%, #FFC107 100%);
+        }
+
+        .float-1 { animation: float1 5s ease-in-out infinite; }
+        .float-2 { animation: float1 5s ease-in-out 1.5s infinite; }
+        .float-3 { animation: float1 5s ease-in-out 3s infinite; }
+        .float-4 { animation: float1 4s ease-in-out 0.5s infinite; }
+        @keyframes float1 {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-18px) rotate(8deg); }
+        }
+
+        .pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255,193,7,0.3); }
+            50% { box-shadow: 0 0 40px rgba(255,193,7,0.5); }
+        }
+
+        .fade-up {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        .product-card:hover .product-img { transform: scale(1.1); }
+
+        .nav-scrolled {
+            background: rgba(255,253,245,0.95) !important;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 4px 20px rgba(255,193,7,0.08);
+        }
+
+        .toast { animation: slideIn 0.4s ease, fadeOut 0.4s ease 2.6s forwards; }
+        @keyframes slideIn {
+            from { transform: translateY(20px) scale(0.95); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+
+        .leaf-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 C20 15, 10 25, 15 35 C20 45, 30 40, 30 40 C30 40, 40 45, 45 35 C50 25, 40 15, 30 5Z' fill='none' stroke='%2343A04715' stroke-width='1'/%3E%3C/svg%3E");
+        }
+        .dotted-pattern {
+            background-image: radial-gradient(circle, #FFC10715 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+        .img-bright {
+            filter: brightness(1.08) saturate(1.15) contrast(1.05);
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-item:hover .gallery-img { transform: scale(1.08); }
+
+        /* ===== Progress Bar Animation ===== */
+        .progress-fill {
+            width: 0;
+            transition: width 1.5s ease-out;
+        }
+        .progress-fill.animated {
+            /* width akan di-set via JS */
+        }
+
+        /* ===== Pulse dot ===== */
+        .pulse-dot {
+            animation: pulseDot 2s ease-in-out infinite;
+        }
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.5); }
+        }
+
+        /* ===== Stock card shimmer ===== */
+        .stock-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .stock-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: left 0.6s ease;
+        }
+        .stock-card:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-lemon-50">
+
+    <div id="toast-container" class="fixed bottom-6 right-6 z-[100] flex flex-col gap-3"></div>
+
+
+    <!-- ================================================================ -->
+    <!-- 🟢 NAVBAR                                                        -->
+    <!-- ================================================================ -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 h-20 flex items-center transition-all duration-300">
+        <div class="max-w-7xl mx-auto w-full px-6 flex items-center justify-between">
+
+            <!-- 🟡 EDIT: LOGO — Nama brand "Lemon Love's" -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-11 h-11 zesty-gradient rounded-xl flex items-center justify-center shadow-lg shadow-lemon-400/30">
+                    <div class="w-11 h-11 zesty-gradient rounded-xl flex items-center justify-center shadow-lg"><span class="text-xl">🍋</span></div>
+                </div>
+                <div>
+                    <span class="text-lg font-bold text-slate-800 tracking-tight">Gudang Lemon</span>
+                    <span class="text-lg font-bold text-lemon-600 tracking-tight">Love</span>
+                    <p class="text-[9px] text-slate-400 -mt-1 tracking-[0.2em] uppercase font-medium">Fresh From Warehouse</p>
+                </div>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="#beranda" class="text-sm font-medium text-slate-600 hover:text-lemon-600 transition-colors">Beranda</a>
+                <a href="#tentang" class="text-sm font-medium text-slate-600 hover:text-lemon-600 transition-colors">Tentang</a>
+                <a href="#stok" class="text-sm font-medium text-slate-600 hover:text-lemon-600 transition-colors">Stok Gudang</a>
+                <a href="#produk" class="text-sm font-medium text-slate-600 hover:text-lemon-600 transition-colors">Produk</a>
+                <a href="#proses" class="text-sm font-medium text-slate-600 hover:text-lemon-600 transition-colors">Proses</a>
+                <a href="#testimoni" class="text-sm font-medium text-slate-600 hover:text-lemon-600 transition-colors">Testimoni</a>
+                <a href="#galeri" class="text-sm font-medium text-slate-600 hover:text-lemon-600 transition-colors">Galeri</a>
+                <a href="#kontak" class="text-sm font-semibold text-white zesty-gradient px-6 py-2.5 rounded-xl transition-all duration-150 shadow-lg shadow-lemon-400/25 hover:shadow-lemon-400/40 hover:scale-[1.02]">
+                    Hubungi Kami
+                <a href="cart.html" class="relative">
+            
+                </a>
+            </div>
+
+            <button id="mobile-menu-btn" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl hover:bg-lemon-100 transition-colors">
+                <span class="iconify w-6 h-6 text-slate-700" data-icon="lucide:menu"></span>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden absolute top-20 left-0 right-0 bg-white/95 backdrop-blur-xl border-b border-lemon-200 shadow-xl lg:hidden">
+            <div class="px-6 py-4 flex flex-col gap-1">
+                <a href="#beranda" class="mobile-link py-3 px-4 text-sm font-medium text-slate-600 hover:text-lemon-600 hover:bg-lemon-50 rounded-xl transition-all">Beranda</a>
+                <a href="#tentang" class="mobile-link py-3 px-4 text-sm font-medium text-slate-600 hover:text-lemon-600 hover:bg-lemon-50 rounded-xl transition-all">Tentang</a>
+                <a href="#stok" class="mobile-link py-3 px-4 text-sm font-medium text-slate-600 hover:text-lemon-600 hover:bg-lemon-50 rounded-xl transition-all">Stok Gudang</a>
+                <a href="#produk" class="mobile-link py-3 px-4 text-sm font-medium text-slate-600 hover:text-lemon-600 hover:bg-lemon-50 rounded-xl transition-all">Produk</a>
+                <a href="#proses" class="mobile-link py-3 px-4 text-sm font-medium text-slate-600 hover:text-lemon-600 hover:bg-lemon-50 rounded-xl transition-all">Proses</a>
+                <a href="#testimoni" class="mobile-link py-3 px-4 text-sm font-medium text-slate-600 hover:text-lemon-600 hover:bg-lemon-50 rounded-xl transition-all">Testimoni</a>
+                <a href="#galeri" class="mobile-link py-3 px-4 text-sm font-medium text-slate-600 hover:text-lemon-600 hover:bg-lemon-50 rounded-xl transition-all">Galeri</a>
+                <a href="#kontak" class="mobile-link mt-2 py-3 px-4 text-sm font-semibold text-center text-white zesty-gradient rounded-xl transition-all">Hubungi Kami</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- ================================================================ -->
+    <!-- 🟢 HERO                                                          -->
+    <!-- ================================================================ -->
+    <section id="beranda" class="hero-bg relative overflow-hidden pt-32 lg:pt-40 pb-24 lg:pb-36 leaf-pattern">
+        <div class="absolute top-28 right-[5%] text-7xl opacity-25 float-1 select-none pointer-events-none">🍋</div>
+        <div class="absolute top-52 left-[8%] text-5xl opacity-20 float-2 select-none pointer-events-none">🍃</div>
+        <div class="absolute bottom-16 right-[15%] text-6xl opacity-15 float-3 select-none pointer-events-none">🍋</div>
+        <div class="absolute bottom-32 left-[3%] text-4xl opacity-20 float-4 select-none pointer-events-none">🌿</div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="fade-up">
+                    <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm border border-lemon-300 rounded-full px-5 py-2.5 mb-7 shadow-sm">
+                        <span class="w-2.5 h-2.5 bg-lime-500 rounded-full animate-pulse"></span>
+                        <span class="text-xs font-semibold text-lemon-700 tracking-wide">🍋 Segar Langsung dari Gudang</span>
+                    </div>
+
+                    <!-- 🟡 EDIT: JUDUL HERO -->
+                    <h1 class="text-[2.75rem] md:text-[3.5rem] lg:text-[4rem] font-extrabold leading-[1.08] tracking-tight text-slate-900 mb-7">
+                        Kesegaran
+                        <span class="font-serif italic bg-clip-text text-transparent zesty-gradient"> Lemon</span>
+                        <br>dalam Setiap
+                        <br>Tetesan
+                        <span class="font-serif italic bg-clip-text text-transparent zesty-gradient"> Cinta</span>
+                    </h1>
+
+                    <!-- 🟡 EDIT: DESKRIPSI HERO -->
+                    <p class="text-lg text-slate-500 leading-relaxed max-w-lg mb-9">
+                        Gudang Lemon Love mengelola gudang lemon dan Nipis terpadu dengan standar kualitas tinggi — mengolah buah lemon segar pilihan menjadi minuman premium yang menyegarkan jiwa dan raga. 🌱
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#produk" class="inline-flex items-center justify-center gap-2.5 zesty-gradient text-white font-semibold px-9 py-4 rounded-2xl transition-all duration-200 shadow-xl shadow-lemon-400/25 hover:shadow-lemon-400/40 hover:scale-[1.03]">
+                            Jelajahi Produk
+                            <span class="iconify w-5 h-5" data-icon="lucide:arrow-right"></span>
+                        </a>
+                        <a href="#stok" class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-lemon-50 text-slate-700 font-semibold px-9 py-4 rounded-2xl border-2 border-lemon-300 transition-all duration-200 hover:border-lemon-400 hover:scale-[1.02]">
+                            <span class="iconify w-5 h-5 text-lemon-500" data-icon="lucide:bar-chart-3"></span>
+                            Cek Stok Gudang
+                        </a>
+                    </div>
+
+                    <!-- 🟡 EDIT: STATISTIK HERO -->
+                    <div class="flex gap-10 mt-12 pt-8 border-t-2 border-lemon-200/50">
+                        <div>
+                            <p class="text-3xl font-extrabold text-slate-900 counter" data-target="5000+">0</p>
+                            <p class="text-xs text-slate-400 mt-1 font-medium">Kg Lemon/Bulan</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-extrabold text-slate-900 counter" data-target="5">0</p>
+                            <p class="text-xs text-slate-400 mt-1 font-medium">Varian Rasa</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-extrabold text-slate-900 counter" data-target="850">0</p>
+                            <p class="text-xs text-slate-400 mt-1 font-medium">Pelanggan Puas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative fade-up">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-lemon-300/25 pulse-glow">
+                        <img src="https://images.unsplash.com/photo-1590502593747-42a996133562?w=800&h=600&fit=crop&crop=center" alt="Tumpukan Lemon Segar" class="w-full aspect-[4/3] object-cover img-bright">
+                        <div class="absolute inset-0 bg-gradient-to-t from-lemon-600/20 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-white/80 to-transparent backdrop-blur-sm">
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 bg-lime-500 rounded-full animate-pulse"></div>
+                                <span class="text-sm font-semibold text-slate-700">Lemon segar siap olah — dipetik hari ini</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="absolute -bottom-5 -left-5 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3 border border-lemon-200 hover:scale-105 transition-transform">
+                        <div class="w-12 h-12 bg-lime-100 rounded-xl flex items-center justify-center">
+                            <span class="iconify w-6 h-6 text-lime-600" data-icon="lucide:leaf"></span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-800">100% Alami</p>
+                            <p class="text-[11px] text-slate-400 font-medium">Tanpa Pengawet</p>
+                        </div>
+                    </div>
+
+                    <div class="absolute -top-5 -right-5 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3 border border-lemon-200 hover:scale-105 transition-transform">
+                        <div class="w-12 h-12 bg-lemon-100 rounded-xl flex items-center justify-center text-2xl">🍋</div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-800">Fresh Daily</p>
+                            <p class="text-[11px] text-slate-400 font-medium">Dipetik Hari Ini</p>
+                        </div>
+                    </div>
+
+                    <div class="absolute top-1/2 -translate-y-1/2 -right-3 bg-white rounded-2xl shadow-xl p-3 border border-lemon-200 hover:scale-105 transition-transform hidden md:flex items-center gap-2">
+                        <div class="flex -space-x-2">
+                            <img src="https://m.media-amazon.com/images/M/MV5BM2JhZWJmMDEtNTU5MS00YmQ3LTk1NjMtOGFlMjM2MjZlNjg5XkEyXkFqcGc@._V1_.jpg" class="w-8 h-8 rounded-full border-2 border-white object-cover" alt="">
+                            <img src="https://static.wikia.nocookie.net/stephenking/images/a/a8/FinnWolfhard.jpg/revision/latest?cb=20251215043649" class="w-8 h-8 rounded-full border-2 border-white object-cover" alt="">
+                            <img src="https://static.wikia.nocookie.net/disney/images/c/c0/Taylor_Swift.jpg/revision/latest?cb=20231016171955" class="w-8 h-8 rounded-full border-2 border-white object-cover" alt="">
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-800">850+</p>
+                            <p class="text-[10px] text-slate-400">Puas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 🟢 TRUST BADGES -->
+    <section class="py-8 bg-white border-y border-lemon-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-wrap items-center justify-center gap-6 md:gap-14">
+                <div class="flex items-center gap-2.5 text-slate-500">
+                    <div class="w-9 h-9 bg-lime-50 rounded-lg flex items-center justify-center"><span class="iconify w-5 h-5 text-lime-600" data-icon="lucide:shield-check"></span></div>
+                    <span class="text-sm font-semibold">BPOM Terjamin</span>
+                </div>
+                <div class="flex items-center gap-2.5 text-slate-500">
+                    <div class="w-9 h-9 bg-lemon-50 rounded-lg flex items-center justify-center"><span class="iconify w-5 h-5 text-lemon-600" data-icon="lucide:award"></span></div>
+                    <span class="text-sm font-semibold">Halal Certified</span>
+                </div>
+                <div class="flex items-center gap-2.5 text-slate-500">
+                    <div class="w-9 h-9 bg-blue-50 rounded-lg flex items-center justify-center"><span class="iconify w-5 h-5 text-blue-500" data-icon="lucide:truck"></span></div>
+                    <span class="text-sm font-semibold">Pengiriman Cepat</span>
+                </div>
+                <div class="flex items-center gap-2.5 text-slate-500">
+                    <div class="w-9 h-9 bg-green-50 rounded-lg flex items-center justify-center"><span class="iconify w-5 h-5 text-green-600" data-icon="lucide:recycle"></span></div>
+                    <span class="text-sm font-semibold">Eco Packaging</span>
+                </div>
+                <div class="flex items-center gap-2.5 text-slate-500">
+                    <div class="w-9 h-9 bg-rose-50 rounded-lg flex items-center justify-center"><span class="iconify w-5 h-5 text-rose-500" data-icon="lucide:heart-pulse"></span></div>
+                    <span class="text-sm font-semibold">Sehat & Bergizi</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 🟢 TENTANG -->
+    <section id="tentang" class="py-24 fresh-gradient dotted-pattern">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="grid grid-cols-2 gap-4 fade-up">
+                    <div class="space-y-4">
+                        <div class="rounded-2xl overflow-hidden shadow-lg shadow-lemon-200/30"><img src="https://images.unsplash.com/photo-1590502593747-42a996133562?w=400&h=500&fit=crop" alt="Tumpukan Lemon" class="w-full aspect-[3/4] object-cover img-bright"></div>
+                        <div class="rounded-2xl overflow-hidden shadow-lg shadow-lime-200/30"><img src="https://images.bisnis.com/photos/2020/02/06/140682/whatsapp-image-2020-02-06-at-17.051.jpg" alt="Pohon Lemon" class="w-full aspect-[4/3] object-cover img-bright"></div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="rounded-2xl overflow-hidden shadow-lg shadow-lemon-200/30"><img src="https://plus.unsplash.com/premium_photo-1764099529957-b26ddeaf2a87?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDI0fHx8ZW58MHx8fHx8" alt="Jus Lemon" class="w-full aspect-[4/3] object-cover img-bright"></div>
+                        <div class="rounded-2xl overflow-hidden shadow-lg shadow-lime-200/30"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=500&fit=crop" alt="Botol Minuman" class="w-full aspect-[3/4] object-cover img-bright"></div>
+                    </div>
+                </div>
+
+                <div class="fade-up">
+                    <div class="inline-flex items-center gap-2 bg-white/80 rounded-full px-4 py-2 mb-5 border border-lemon-200">
+                        <span class="text-sm">🏭</span>
+                        <span class="text-xs font-bold text-lemon-700 tracking-widest uppercase">Tentang Kami</span>
+                    </div>
+                    <!-- 🟡 EDIT: Judul & deskripsi tentang -->
+                    <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-6 leading-tight">
+                        Dari Kebun Lemon
+                        <span class="font-serif italic text-lemon-600"> Langsung</span>
+                        ke Gudang Kami
+                    </h2>
+                    <p class="text-base text-slate-500 leading-relaxed mb-5">
+                        <strong class="text-slate-700">Gudang Lemon Love</strong> adalah toko terpercaya yang menyediakan lemon California dan Jeruk Nipis segar dengan kualitas premium. Siap Melayani pembelian ecer maupun grosir untuk kebutuhan rumah tangga, usaha kuliner, cafe, restoran, hingga reseller.
+                    </p>
+                    <p class="text-base text-slate-500 leading-relaxed mb-8">
+                         Kami hanya menjual lemon pilihan segar, bersih, dan siap kirim cepat setiap hari. Harga terjangkau, pelayanan ramah, dan lokasi mudah dijangkau. Pesanan dapat diambil langsung atau dikirim sesuai permintaan. 
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-5 mb-8">
+                        <div class="bg-white/80 backdrop-blur-sm rounded-xl p-4 border border-lemon-100 hover:shadow-md hover:border-lemon-300 transition-all duration-300">
+                            <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center mb-3"><span class="iconify w-5 h-5 text-blue-500" data-icon="lucide:thermometer-snowflake"></span></div>
+                            <p class="text-sm font-bold text-slate-800">Room Temperature</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Suhu terkontrol 20-25°C</p>
+                        </div>
+                        <div class="bg-white/80 backdrop-blur-sm rounded-xl p-4 border border-lemon-100 hover:shadow-md hover:border-lemon-300 transition-all duration-300">
+                            <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center mb-3"><span class="iconify w-5 h-5 text-purple-500" data-icon="lucide:microscope"></span></div>
+                            <p class="text-sm font-bold text-slate-800">QC</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Quality control ketat</p>
+                        </div>
+                        <div class="bg-white/80 backdrop-blur-sm rounded-xl p-4 border border-lemon-100 hover:shadow-md hover:border-lemon-300 transition-all duration-300">
+                            <div class="w-10 h-10 bg-lime-50 rounded-lg flex items-center justify-center mb-3"><span class="iconify w-5 h-5 text-lime-600" data-icon="lucide:factory"></span></div>
+                            <p class="text-sm font-bold text-slate-800">Higienis</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Standar food grade</p>
+                        </div>
+                        <div class="bg-white/80 backdrop-blur-sm rounded-xl p-4 border border-lemon-100 hover:shadow-md hover:border-lemon-300 transition-all duration-300">
+                            <div class="w-10 h-10 bg-lemon-50 rounded-lg flex items-center justify-center mb-3"><span class="iconify w-5 h-5 text-lemon-600" data-icon="lucide:handshake"></span></div>
+                            <p class="text-sm font-bold text-slate-800">Terpercaya</p>
+                            <p class="text-xs text-slate-400 mt-0.5">850+ pelanggan puas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================================================================ -->
+    <!-- 🟢🟢 STOK GUDANG — Informasi Stok Perbulan Lemon Love's          -->
+    <!--          SECTION BARU YANG DITAMBAHKAN                           -->
+    <!-- ================================================================ -->
+    <section id="stok" class="py-24 bg-white dotted-pattern">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <!-- Header -->
+            <div class="text-center max-w-2xl mx-auto mb-14 fade-up">
+                <div class="inline-flex items-center gap-2 bg-lemon-50 rounded-full px-4 py-2 mb-5 border border-lemon-200">
+                    <span class="text-sm">📊</span>
+                    <span class="text-xs font-bold text-lemon-700 tracking-widest uppercase">Stok & Kapasitas</span>
+                </div>
+                <!-- 🟡 EDIT: Judul section stok -->
+                <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+                    Informasi Stok
+                    <span class="font-serif italic text-lemon-500"> Per Bulan</span>
+                </h2>
+                <!-- 🟡 EDIT: Deskripsi section stok -->
+                <p class="text-base text-slate-500">Data real-time kapasitas Gudang Lemon Love. Transparansi stok untuk mitra dan pelanggan setia.</p>
+            </div>
+
+
+            <!-- ===== RINGKASAN ATAS: 4 Kartu Besar ===== -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-12 fade-up">
+
+                <!-- 🟡 EDIT: KARTU STOK 1 — Stok Lemon Masuk -->
+                <div class="stock-card bg-gradient-to-br from-lemon-50 to-white rounded-2xl p-6 border-2 border-lemon-200 hover:border-lemon-400 hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-lemon-100 rounded-xl flex items-center justify-center">
+                            <span class="iconify w-6 h-6 text-lemon-600" data-icon="lucide:package-plus"></span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 bg-lime-500 rounded-full pulse-dot"></span>
+                            <span class="text-[10px] font-bold text-lime-600 uppercase">Live</span>
+                        </div>
+                    </div>
+                    <p class="text-3xl font-extrabold text-slate-900 mb-1">5.000 <span class="text-base font-semibold text-slate-400">Kg</span></p>
+                    <p class="text-xs text-slate-400 font-medium">Stok Lemon Masuk/Bulan</p>
+                    <div class="flex items-center gap-1 mt-3">
+                        <span class="iconify w-3.5 h-3.5 text-lime-500" data-icon="lucide:trending-up"></span>
+                        <span class="text-[11px] font-bold text-lime-600">+12% dari bulan lalu</span>
+                    </div>
+                </div>
+
+                <!-- 🟡 EDIT: KARTU STOK 2 — Lemon Diolah -->
+                <div class="stock-card bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 border-2 border-blue-200 hover:border-blue-400 hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                            <span class="iconify w-6 h-6 text-blue-500" data-icon="lucide:droplets"></span>
+                        </div>
+                        <span class="text-[10px] font-bold text-blue-500 bg-blue-100 px-2 py-0.5 rounded-full">OLAHAN</span>
+                    </div>
+                    <p class="text-3xl font-extrabold text-slate-900 mb-1">4.200 <span class="text-base font-semibold text-slate-400">Kg</span></p>
+                    <p class="text-xs text-slate-400 font-medium">Lemon Diolah/Bulan</p>
+                    <div class="flex items-center gap-1 mt-3">
+                        <span class="iconify w-3.5 h-3.5 text-blue-500" data-icon="lucide:percent"></span>
+                        <span class="text-[11px] font-bold text-blue-500">84% dari total masuk</span>
+                    </div>
+                </div>
+
+                <!-- 🟡 EDIT: KARTU STOK 3 — Produk Jadi -->
+                <div class="stock-card bg-gradient-to-br from-emerald-50 to-white rounded-2xl p-6 border-2 border-emerald-200 hover:border-emerald-400 hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center">
+                            <span class="iconify w-6 h-6 text-emerald-500" data-icon="mdi:bottle-soda"></span>
+                        </div>
+                        <span class="text-[10px] font-bold text-emerald-500 bg-emerald-100 px-2 py-0.5 rounded-full">PRODUK</span>
+                    </div>
+                    <p class="text-3xl font-extrabold text-slate-900 mb-1">12.000 <span class="text-base font-semibold text-slate-400">Botol</span></p>
+                    <p class="text-xs text-slate-400 font-medium">Produk Jadi/Bulan</p>
+                    <div class="flex items-center gap-1 mt-3">
+                        <span class="iconify w-3.5 h-3.5 text-lime-500" data-icon="lucide:trending-up"></span>
+                        <span class="text-[11px] font-bold text-lime-600">+8% dari bulan lalu</span>
+                    </div>
+                </div>
+
+                <!-- 🟡 EDIT: KARTU STOK 4 — Sisa Stok -->
+                <div class="stock-card bg-gradient-to-br from-amber-50 to-white rounded-2xl p-6 border-2 border-amber-200 hover:border-amber-400 hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center">
+                            <span class="iconify w-6 h-6 text-amber-500" data-icon="lucide:warehouse"></span>
+                        </div>
+                        <span class="text-[10px] font-bold text-amber-500 bg-amber-100 px-2 py-0.5 rounded-full">SISA</span>
+                    </div>
+                    <p class="text-3xl font-extrabold text-slate-900 mb-1">800 <span class="text-base font-semibold text-slate-400">Kg</span></p>
+                    <p class="text-xs text-slate-400 font-medium">Sisa Stok di Gudang</p>
+                    <div class="flex items-center gap-1 mt-3">
+                        <span class="iconify w-3.5 h-3.5 text-amber-500" data-icon="lucide:clock"></span>
+                        <span class="text-[11px] font-bold text-amber-500">Est. habis 5 hari</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ===== DETAIL: Breakdown Stok Per Varian Lemon ===== -->
+            <div class="grid lg:grid-cols-2 gap-8 mb-12">
+
+                <!-- 🟡 EDIT: STOK PER VARIAN LEMON BUAH -->
+                <div class="bg-white rounded-2xl p-8 border-2 border-lemon-100 shadow-sm fade-up">
+                    <div class="flex items-center justify-between mb-7">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">🍋 Stok Per Varian Lemon</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">Breakdown jenis lemon yang masuk gudang</p>
+                        </div>
+                        <!-- 🟡 EDIT: Tanggal update stok -->
+                        <span class="text-[10px] font-bold text-slate-400 bg-slate-100 px-3 py-1.5 rounded-full">Update: 15 April 2026</span>
+                    </div>
+
+                    <div class="space-y-5">
+                        <!-- 🟡 EDIT: VARIAN 1 — Nama, jumlah, persentase, warna bar -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-semibold text-slate-700">Lemon California</span>
+                                <span class="text-sm font-bold text-slate-900">2.500 Kg <span class="text-xs text-slate-400 font-normal">— 50%</span></span>
+                            </div>
+                            <div class="w-full h-3 bg-lemon-100 rounded-full overflow-hidden">
+                                <div class="progress-fill h-full bg-gradient-to-r from-lemon-400 to-lemon-500 rounded-full" data-width="50"></div>
+                            </div>
+                        </div>
+
+                        <!-- 🟡 EDIT: VARIAN 2 -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-semibold text-slate-700">Jeruk Nipis</span>
+                                <span class="text-sm font-bold text-slate-900">2.500 Kg <span class="text-xs text-slate-400 font-normal">— 50%</span></span>
+                            </div>
+                            <div class="w-full h-3 bg-blue-100 rounded-full overflow-hidden">
+                                <div class="progress-fill h-full bg-gradient-to-r from-blue-400 to-blue-500 rounded-full" data-width="50"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- 🟡 EDIT: STOK PRODUK JADI PER VARIAN -->
+                <div class="bg-white rounded-2xl p-8 border-2 border-lemon-100 shadow-sm fade-up">
+                    <div class="flex items-center justify-between mb-7">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">🍹 Stok Produk Jadi</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">Jumlah botol per varian minuman</p>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-400 bg-slate-100 px-3 py-1.5 rounded-full">Update: 15 April 2026</span>
+                    </div>
+
+                    <div class="space-y-5">
+                        <!-- 🟡 EDIT: PRODUK JADI 1 — Nama, jumlah botol, persentase -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-semibold text-slate-700">Sari Lemon</span>
+                                <span class="text-sm font-bold text-slate-900">3.500 botol <span class="text-xs text-slate-400 font-normal">— 29%</span></span>
+                            </div>
+                            <div class="w-full h-3 bg-lemon-100 rounded-full overflow-hidden">
+                                <div class="progress-fill h-full bg-gradient-to-r from-lemon-400 to-lemon-500 rounded-full" data-width="29"></div>
+                            </div>
+                        </div>
+
+                        <!-- 🟡 EDIT: PRODUK JADI 2 -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-semibold text-slate-700">Sari Nipis</span>
+                                <span class="text-sm font-bold text-slate-900">2.800 botol <span class="text-xs text-slate-400 font-normal">— 23%</span></span>
+                            </div>
+                            <div class="w-full h-3 bg-amber-100 rounded-full overflow-hidden">
+                                <div class="progress-fill h-full bg-gradient-to-r from-amber-400 to-amber-500 rounded-full" data-width="23"></div>
+                            </div>
+                        </div>
+
+                        <!-- 🟡 EDIT: PRODUK JADI 3 -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-semibold text-slate-700">Iced Lemon Tea</span>
+                                <span class="text-sm font-bold text-slate-900">2.200 botol <span class="text-xs text-slate-400 font-normal">— 18%</span></span>
+                            </div>
+                            <div class="w-full h-3 bg-green-100 rounded-full overflow-hidden">
+                                <div class="progress-fill h-full bg-gradient-to-r from-green-400 to-green-500 rounded-full" data-width="18"></div>
+                            </div>
+                        </div>
+
+                        <!-- 🟡 EDIT: PRODUK JADI 4 -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-semibold text-slate-700">Lemon Mint Cooler</span>
+                                <span class="text-sm font-bold text-slate-900">1.500 botol <span class="text-xs text-slate-400 font-normal">— 13%</span></span>
+                            </div>
+                            <div class="w-full h-3 bg-emerald-100 rounded-full overflow-hidden">
+                                <div class="progress-fill h-full bg-gradient-to-r from-emerald-400 to-emerald-500 rounded-full" data-width="13"></div>
+                            </div>
+                        </div>
+
+                        <!-- 🟡 EDIT: PRODUK JADI 5 -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-semibold text-slate-700">Lemon Ginger Warm</span>
+                                <span class="text-sm font-bold text-slate-900">1.200 botol <span class="text-xs text-slate-400 font-normal">— 10%</span></span>
+                            </div>
+                            <div class="w-full h-3 bg-orange-100 rounded-full overflow-hidden">
+                                <div class="progress-fill h-full bg-gradient-to-r from-orange-400 to-orange-500 rounded-full" data-width="10"></div>
+                            </div>
+                        </div>
+
+                        <!-- 🟡 EDIT: PRODUK JADI 6 -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-semibold text-slate-700">Lemon Matcha Latte</span>
+                                <span class="text-sm font-bold text-slate-900">800 botol <span class="text-xs text-slate-400 font-normal">— 7%</span></span>
+                            </div>
+                            <div class="w-full h-3 bg-purple-100 rounded-full overflow-hidden">
+                                <div class="progress-fill h-full bg-gradient-to-r from-purple-400 to-purple-500 rounded-full" data-width="7"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ===== KAPASITAS GUDANG: Progress Utama ===== -->
+            <div class="bg-gradient-to-br from-lemon-50 via-white to-lime-50 rounded-2xl p-8 md:p-10 border-2 border-lemon-200 shadow-sm fade-up">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">🏠 Kapasitas Gudang Keseluruhan</h3>
+                        <p class="text-sm text-slate-400 mt-1">Penggunaan ruang penyimpanan saat ini</p>
+                    </div>
+                    <!-- 🟡 EDIT: Persentase kapasitas terpakai -->
+                    <div class="flex items-center gap-3 bg-white rounded-xl px-5 py-3 border border-lemon-200 shadow-sm">
+                        <span class="text-3xl font-extrabold text-lemon-600">80%</span>
+                        <div class="text-right">
+                            <p class="text-xs font-bold text-slate-700">Terpakai</p>
+                            <p class="text-[10px] text-slate-400">dari 1000 Kg kapasitas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🟡 EDIT: PROGRESS BAR KAPASITAS — ubah data-width -->
+                <div class="w-full h-5 bg-lemon-100 rounded-full overflow-hidden mb-6">
+                    <div class="progress-fill h-full bg-gradient-to-r from-lemon-400 via-lemon-500 to-lime-500 rounded-full relative" data-width="80">
+                        <div class="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow-md border-2 border-lemon-500"></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <!-- 🟡 EDIT: Detail kapasitas -->
+                    <div class="bg-white rounded-xl p-4 border border-lemon-100">
+                        <p class="text-xs text-slate-400 mb-1">Total Kapasitas</p>
+                        <p class="text-lg font-extrabold text-slate-900">1000 Kg</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 border border-lemon-100">
+                        <p class="text-xs text-slate-400 mb-1">Terpakai</p>
+                        <p class="text-lg font-extrabold text-lemon-600">800 Kg</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 border border-lemon-100">
+                        <p class="text-xs text-slate-400 mb-1">Tersedia</p>
+                        <p class="text-lg font-extrabold text-lime-600">200 Kg</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 border border-lemon-100">
+                        <p class="text-xs text-slate-400 mb-1">Next Restock</p>
+                        <p class="text-lg font-extrabold text-slate-900">5 Hari</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ===== DISTRIBUSI PER REGION ===== -->
+            <div class="mt-8 bg-white rounded-2xl p-8 border-2 border-lemon-100 shadow-sm fade-up">
+                <div class="flex items-center justify-between mb-7">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">🚚 Distribusi Per Region / Bulan</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">Volume pengiriman produk jadi per wilayah</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <!-- 🟡 EDIT: REGION 1 -->
+                    <div class="text-center bg-lemon-50 rounded-xl p-5 border border-lemon-100 hover:border-lemon-300 hover:shadow-md transition-all duration-300">
+                        <div class="w-10 h-10 bg-lemon-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                            <span class="text-lg">📍</span>
+                        </div>
+                        <p class="text-sm font-bold text-slate-800">Bandung</p>
+                        <p class="text-xl font-extrabold text-lemon-600 mt-1">4.200</p>
+                        <p class="text-[10px] text-slate-400 font-medium">botol</p>
+                    </div>
+
+                    <!-- 🟡 EDIT: REGION 2 -->
+                    <div class="text-center bg-blue-50 rounded-xl p-5 border border-blue-100 hover:border-blue-300 hover:shadow-md transition-all duration-300">
+                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                            <span class="text-lg">📍</span>
+                        </div>
+                        <p class="text-sm font-bold text-slate-800">Jakarta</p>
+                        <p class="text-xl font-extrabold text-blue-500 mt-1">3.500</p>
+                        <p class="text-[10px] text-slate-400 font-medium">botol</p>
+                    </div>
+
+                    <!-- 🟡 EDIT: REGION 3 -->
+                    <div class="text-center bg-lime-50 rounded-xl p-5 border border-lime-100 hover:border-lime-300 hover:shadow-md transition-all duration-300">
+                        <div class="w-10 h-10 bg-lime-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                            <span class="text-lg">📍</span>
+                        </div>
+                        <p class="text-sm font-bold text-slate-800">Bogor</p>
+                        <p class="text-xl font-extrabold text-lime-600 mt-1">1.800</p>
+                        <p class="text-[10px] text-slate-400 font-medium">botol</p>
+                    </div>
+
+                    <!-- 🟡 EDIT: REGION 4 -->
+                    <div class="text-center bg-emerald-50 rounded-xl p-5 border border-emerald-100 hover:border-emerald-300 hover:shadow-md transition-all duration-300">
+                        <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                            <span class="text-lg">📍</span>
+                        </div>
+                        <p class="text-sm font-bold text-slate-800">Bekasi</p>
+                        <p class="text-xl font-extrabold text-emerald-500 mt-1">1.200</p>
+                        <p class="text-[10px] text-slate-400 font-medium">botol</p>
+                    </div>
+
+                    <!-- 🟡 EDIT: REGION 5 -->
+                    <div class="text-center bg-purple-50 rounded-xl p-5 border border-purple-100 hover:border-purple-300 hover:shadow-md transition-all duration-300">
+                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                            <span class="text-lg">📍</span>
+                        </div>
+                        <p class="text-sm font-bold text-slate-800">Depok</p>
+                        <p class="text-xl font-extrabold text-purple-500 mt-1">800</p>
+                        <p class="text-[10px] text-slate-400 font-medium">botol</p>
+                    </div>
+
+                    <!-- 🟡 EDIT: REGION 6 -->
+                    <div class="text-center bg-amber-50 rounded-xl p-5 border border-amber-100 hover:border-amber-300 hover:shadow-md transition-all duration-300">
+                        <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                            <span class="text-lg">📍</span>
+                        </div>
+                        <p class="text-sm font-bold text-slate-800">Lainnya</p>
+                        <p class="text-xl font-extrabold text-amber-500 mt-1">500</p>
+                        <p class="text-[10px] text-slate-400 font-medium">botol</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- ===== AKHIR SECTION STOK GUDANG ===== -->
+
+
+    <!-- 🟢 PRODUK -->
+    <section id="produk" class="py-24 bg-lemon-50 dotted-pattern">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-14 fade-up">
+                <div class="inline-flex items-center gap-2 bg-white rounded-full px-4 py-2 mb-5 border border-lemon-200">
+                    <span class="text-sm">🍹</span>
+                    <span class="text-xs font-bold text-lemon-700 tracking-widest uppercase">Produk Unggulan</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+                    Minuman Lemon
+                    <span class="font-serif italic text-lemon-500"> Pilihan</span>
+                </h2>
+                <p class="text-base text-slate-500">Berbagai varian minuman olahan lemon yang diproduksi langsung dari gudang kami.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2 mb-12 fade-up">
+                <button class="filter-btn active zesty-gradient text-white text-sm font-semibold px-6 py-2.5 rounded-xl transition-all duration-200 shadow-md shadow-lemon-300/25" data-filter="all">Semua</button>
+                <button class="filter-btn bg-white text-slate-600 text-sm font-semibold px-6 py-2.5 rounded-xl border-2 border-lemon-200 hover:border-lemon-400 hover:bg-lemon-100 transition-all duration-200" data-filter="jus">🧃 Jus Segar</button>
+                <button class="filter-btn bg-white text-slate-600 text-sm font-semibold px-6 py-2.5 rounded-xl border-2 border-lemon-200 hover:border-lemon-400 hover:bg-lemon-100 transition-all duration-200" data-filter="teh">🍵 Teh Lemon</button>
+                <button class="filter-btn bg-white text-slate-600 text-sm font-semibold px-6 py-2.5 rounded-xl border-2 border-lemon-200 hover:border-lemon-400 hover:bg-lemon-100 transition-all duration-200" data-filter="spesial">✨ Spesial</button>
+            </div>
+
+            <div id="product-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- 🟡 PRODUK 1 -->
+                <div class="product-card bg-white rounded-2xl border border-lemon-100 overflow-hidden shadow-sm hover:shadow-xl hover:border-lemon-300 transition-all duration-300 fade-up" data-category="jus">
+                    <div class="relative overflow-hidden bg-lemon-50">
+                        <img src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=600&h=400&fit=crop" alt="Sari Lemon" class="product-img w-full aspect-[3/2] object-cover transition-transform duration-700 img-bright">
+                        <div class="absolute top-3 left-3 bg-lemon-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md">⭐ Best Seller</div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[11px] text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full font-semibold border border-emerald-200">Jus Segar</span>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1 mt-2">Sari Lemon</h3>
+                        <p class="text-sm text-slate-400 mb-5 leading-relaxed">Sari lemon murni, segar dan higienis. Pilihan tepat untuk hidup sehat.</p>
+
+                            <select id="size-sari-lemon" onchange="updatePriceSariLemon()" 
+                            class="border rounded px-2 py-1 text-sm">
+                                <option value="250ml-27000">250ml - 27K</option>
+                                <option value="500ml-42000">500ml - 42K</option>
+                                <option value="1000ml-72000">1000ml - 72K</option>
+                            </select>
+                        
+                            <div class="flex items-center justify-between">
+
+                            <div>
+                                <span id="price-sari-lemon" class="text-2xl font-extrabold text-lemon-600">Rp 27K</span>
+                                <span id="size-label-sari-lemon" class="text-xs text-slate-400 ml-1">/250ml</span>
+                            </div>
+
+                            <button onclick="addToCart('Sari Lemon', 'size-sari-lemon')" class="w-11 h-11 zesty-gradient text-white rounded-xl flex items-center justify-center transition-all duration-150 shadow-md hover:scale-110 hover:shadow-lg"><span class="iconify w-5 h-5" data-icon="lucide:plus"></span></button>
+                        </div>                       
+                    </div>
+                </div>
+
+                <!-- 🟡 PRODUK 2 -->
+                <div class="product-card bg-white rounded-2xl border border-lemon-100 overflow-hidden shadow-sm hover:shadow-xl hover:border-lemon-300 transition-all duration-300 fade-up" data-category="jus">
+                    <div class="relative overflow-hidden bg-amber-50">
+                        <img src="https://fst.umsida.ac.id/wp-content/uploads/2025/09/Gambar-WhatsApp-2025-09-07-pukul-21.35.34_903746bc.jpg" alt="Lemon Honey" class="product-img w-full aspect-[3/2] object-cover transition-transform duration-700 img-bright">
+                        <div class="absolute top-3 left-3 bg-amber-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md">🍯 Favorit</div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[11px] text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full font-semibold border border-emerald-200">Jus Segar</span>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1 mt-2">Sari Nipis</h3>
+                        <p class="text-sm text-slate-400 mb-5 leading-relaxed">Sari nipis murni, higienis, dan segar. Cocok untuk minuman atau bahan masakan.</p>
+                        <div class="flex items-center justify-between">
+                            <div><span class="text-2xl font-extrabold text-lemon-600">Rp 45K</span><span class="text-xs text-slate-400 ml-1">/500ml</span></div>
+                            <button onclick="addToCart('Sari Nipis', null, 45000)" class="w-11 h-11 zesty-gradient text-white rounded-xl flex items-center justify-center transition-all duration-150 shadow-md hover:scale-110 hover:shadow-lg"><span class="iconify w-5 h-5" data-icon="lucide:plus"></span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🟡 PRODUK 3 -->
+                <div class="product-card bg-white rounded-2xl border border-lemon-100 overflow-hidden shadow-sm hover:shadow-xl hover:border-lemon-300 transition-all duration-300 fade-up" data-category="teh">
+                    <div class="relative overflow-hidden bg-green-50">
+                        <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&h=400&fit=crop" alt="Iced Lemon Tea" class="product-img w-full aspect-[3/2] object-cover transition-transform duration-700 img-bright">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[11px] text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full font-semibold border border-blue-200">Teh Lemon</span>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1 mt-2">Iced Lemon Tea</h3>
+                        <p class="text-sm text-slate-400 mb-5 leading-relaxed">Teh hijau premium dengan irisan lemon segar dan es. Menyegarkan sempurna.</p>
+                        <div class="flex items-center justify-between">
+                            <div><span class="text-2xl font-extrabold text-lemon-600">Rp 22K</span><span class="text-xs text-slate-400 ml-1">/400ml</span></div>
+                            <button onclick="addToCart('Iced Lemon Tea', null, 22000)" class="w-11 h-11 zesty-gradient text-white rounded-xl flex items-center justify-center transition-all duration-150 shadow-md hover:scale-110 hover:shadow-lg"><span class="iconify w-5 h-5" data-icon="lucide:plus"></span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🟡 PRODUK 4 -->
+                <div class="product-card bg-white rounded-2xl border border-lemon-100 overflow-hidden shadow-sm hover:shadow-xl hover:border-lemon-300 transition-all duration-300 fade-up" data-category="spesial">
+                    <div class="relative overflow-hidden bg-emerald-50">
+                        <img src="https://www.whiskaffair.com/wp-content/uploads/2022/04/Mint-Cooler-2-3.jpg" alt="Lemon Mint Cooler" class="product-img w-full aspect-[3/2] object-cover transition-transform duration-700 img-bright">
+                        <div class="absolute top-3 left-3 bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md">🆕 New</div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[11px] text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full font-semibold border border-purple-200">Spesial</span>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1 mt-2">Lemon Mint Cooler</h3>
+                        <p class="text-sm text-slate-400 mb-5 leading-relaxed">Lemon + daun mint pilihan + soda sparkling. Segarnya luar biasa! 🌿</p>
+                        <div class="flex items-center justify-between">
+                            <div><span class="text-2xl font-extrabold text-lemon-600">Rp 35K</span><span class="text-xs text-slate-400 ml-1">/450ml</span></div>
+                            <button onclick="addToCart('Lemon Mint Cooler', null, 35000)" class="w-11 h-11 zesty-gradient text-white rounded-xl flex items-center justify-center transition-all duration-150 shadow-md hover:scale-110 hover:shadow-lg"><span class="iconify w-5 h-5" data-icon="lucide:plus"></span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🟡 PRODUK 5 -->
+                <div class="product-card bg-white rounded-2xl border border-lemon-100 overflow-hidden shadow-sm hover:shadow-xl hover:border-lemon-300 transition-all duration-300 fade-up" data-category="spesial">
+                    <div class="relative overflow-hidden bg-orange-50">
+                        <img src="https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=600&h=400&fit=crop" alt="Lemon Ginger" class="product-img w-full aspect-[3/2] object-cover transition-transform duration-700 img-bright">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[11px] text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full font-semibold border border-purple-200">Spesial</span>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1 mt-2">Lemon Ginger Warm</h3>
+                        <p class="text-sm text-slate-400 mb-5 leading-relaxed">Jus lemon + jahe merah segar. Meningkatkan imun dan menghangatkan tubuh. 🔥</p>
+                        <div class="flex items-center justify-between">
+                            <div><span class="text-2xl font-extrabold text-lemon-600">Rp 28K</span><span class="text-xs text-slate-400 ml-1">/350ml</span></div>
+                            <button onclick="addToCart('Lemon Ginger Warm', null, 28000)" class="w-11 h-11 zesty-gradient text-white rounded-xl flex items-center justify-center transition-all duration-150 shadow-md hover:scale-110 hover:shadow-lg"><span class="iconify w-5 h-5" data-icon="lucide:plus"></span></button>
+                        </div>                
+                    </div>
+                </div>
+
+                <!-- 🟡 PRODUK 6 -->
+                <div class="product-card bg-white rounded-2xl border border-lemon-100 overflow-hidden shadow-sm hover:shadow-xl hover:border-lemon-300 transition-all duration-300 fade-up" data-category="spesial">
+                    <div class="relative overflow-hidden bg-lime-50">
+                        <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=600&h=400&fit=crop" alt="Lemon Matcha" class="product-img w-full aspect-[3/2] object-cover transition-transform duration-700 img-bright">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[11px] text-purple-700 bg-blue-50 px-2.5 py-0.5 rounded-full font-semibold border border-purple-200">Special</span>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1 mt-2">Lemon Matcha Latte</h3>
+                        <p class="text-sm text-slate-400 mb-5 leading-relaxed">Matcha Jepang grade A + zest lemon segar. Kaya antioksidan premium. 🍵</p>
+                        <div class="flex items-center justify-between">
+                            <div><span class="text-2xl font-extrabold text-lemon-600">Rp 38K</span><span class="text-xs text-slate-400 ml-1">/400ml</span></div>
+                            <button onclick="addToCart('Lemon Matcha Latte', null, 38000)" class="w-11 h-11 zesty-gradient text-white rounded-xl flex items-center justify-center transition-all duration-150 shadow-md hover:scale-110 hover:shadow-lg"><span class="iconify w-5 h-5" data-icon="lucide:plus"></span></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 🟢 PROSES -->
+    <section id="proses" class="py-24 fresh-gradient leaf-pattern">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 fade-up">
+                <div class="inline-flex items-center gap-2 bg-white/80 rounded-full px-4 py-2 mb-5 border border-lemon-200"><span class="text-sm">⚙️</span><span class="text-xs font-bold text-lemon-700 tracking-widest uppercase">Proses Pengolahan</span></div>
+                <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">Dari Gudang <span class="font-serif italic text-lemon-500"> ke Gelas</span></h2>
+                <p class="text-base text-slate-500">Setiap tahap dijalankan dengan standar kebersihan dan kualitas tertinggi.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="relative fade-up"><div class="bg-white rounded-2xl p-7 border-2 border-lemon-100 hover:border-lemon-400 hover:shadow-xl transition-all duration-300 h-full group"><div class="w-14 h-14 zesty-gradient rounded-2xl flex items-center justify-center text-white text-xl font-extrabold mb-6 shadow-lg shadow-lemon-400/25 group-hover:scale-110 transition-transform">01</div><div class="w-12 h-12 bg-lemon-50 rounded-xl flex items-center justify-center mb-4"><span class="iconify w-6 h-6 text-lemon-600" data-icon="lucide:package-check"></span></div><h3 class="text-base font-bold text-slate-900 mb-2">Penerimaan & Sortir</h3><p class="text-sm text-slate-400 leading-relaxed">Lemon segar diterima dan disortir ketat — hanya yang terbaik yang lolos.</p></div><div class="hidden lg:flex absolute top-1/2 -right-3 transform -translate-y-1/2 z-10 w-6 h-6 bg-lemon-400 rounded-full items-center justify-center shadow-md"><span class="iconify w-3 h-3 text-white" data-icon="lucide:chevron-right"></span></div></div>
+                <div class="relative fade-up"><div class="bg-white rounded-2xl p-7 border-2 border-lemon-100 hover:border-lemon-400 hover:shadow-xl transition-all duration-300 h-full group"><div class="w-14 h-14 zesty-gradient rounded-2xl flex items-center justify-center text-white text-xl font-extrabold mb-6 shadow-lg shadow-lemon-400/25 group-hover:scale-110 transition-transform">02</div><div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-4"><span class="iconify w-6 h-6 text-blue-500" data-icon="lucide:droplets"></span></div><h3 class="text-base font-bold text-slate-900 mb-2">Pencucian</h3><p class="text-sm text-slate-400 leading-relaxed">Dicuci bersih, lalu diperas langsung untuk menghasilkan sari lemon/nipis alami.</p></div><div class="hidden lg:flex absolute top-1/2 -right-3 transform -translate-y-1/2 z-10 w-6 h-6 bg-lemon-400 rounded-full items-center justify-center shadow-md"><span class="iconify w-3 h-3 text-white" data-icon="lucide:chevron-right"></span></div></div>
+                <div class="relative fade-up"><div class="bg-white rounded-2xl p-7 border-2 border-lemon-100 hover:border-lemon-400 hover:shadow-xl transition-all duration-300 h-full group"><div class="w-14 h-14 zesty-gradient rounded-2xl flex items-center justify-center text-white text-xl font-extrabold mb-6 shadow-lg shadow-lemon-400/25 group-hover:scale-110 transition-transform">03</div><div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center mb-4"><span class="iconify w-6 h-6 text-purple-500" data-icon="lucide:flask-conical"></span></div><h3 class="text-base font-bold text-slate-900 mb-2">Formulasi & Blending</h3><p class="text-sm text-slate-400 leading-relaxed">Dicampur bahan alami pilihan sesuai resep rahasia oleh ahli food technologist.</p></div><div class="hidden lg:flex absolute top-1/2 -right-3 transform -translate-y-1/2 z-10 w-6 h-6 bg-lemon-400 rounded-full items-center justify-center shadow-md"><span class="iconify w-3 h-3 text-white" data-icon="lucide:chevron-right"></span></div></div>
+                <div class="fade-up"><div class="bg-white rounded-2xl p-7 border-2 border-lemon-100 hover:border-lemon-400 hover:shadow-xl transition-all duration-300 h-full group"><div class="w-14 h-14 zesty-gradient rounded-2xl flex items-center justify-center text-white text-xl font-extrabold mb-6 shadow-lg shadow-lemon-400/25 group-hover:scale-110 transition-transform">04</div><div class="w-12 h-12 bg-lime-50 rounded-xl flex items-center justify-center mb-4"><span class="iconify w-6 h-6 text-lime-600" data-icon="lucide:package"></span></div><h3 class="text-base font-bold text-slate-900 mb-2">Kemas & Distribusi</h3><p class="text-sm text-slate-400 leading-relaxed">Dikemas higienis, disimpan di suhu ruang, lalu dikirim. 🚚</p></div></div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 🟢 BANNER GUDANG -->
+    <section class="relative py-28 overflow-hidden">
+        <img src="https://plus.unsplash.com/premium_photo-1682126427232-6be8fe9a91d9?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE0fHx8ZW58MHx8fHx8" alt="Gudang Modern" class="absolute inset-0 w-full h-full object-cover img-bright">
+        <div class="absolute inset-0 bg-gradient-to-r from-lemon-600/85 via-lemon-500/75 to-lime-500/70"></div>
+        <div class="relative max-w-7xl mx-auto px-6 text-center">
+            <div class="max-w-3xl mx-auto fade-up">
+                <span class="text-6xl mb-6 block drop-shadow-lg">🏭</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-6 drop-shadow-md">Gudang Berkapasitas <span class="font-serif italic text-lemon-100">1000 Kg</span> Lemon</h2>
+                <p class="text-lg text-white/90 leading-relaxed mb-12 max-w-2xl mx-auto drop-shadow-sm">Fasilitas gudang mampu menampung dan mengolah hingga 1000 Kg lemon segar per bulan dengan pengolahan terkini.</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 🟢 TESTIMONI -->
+    <section id="testimoni" class="py-24 bg-lemon-50 dotted-pattern">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-14 fade-up">
+                <div class="inline-flex items-center gap-2 bg-white rounded-full px-4 py-2 mb-5 border border-lemon-200"><span class="text-sm">💬</span><span class="text-xs font-bold text-lemon-700 tracking-widest uppercase">Testimoni</span></div>
+                <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">Kata Mereka Tentang <span class="font-serif italic text-lemon-500"> Gudang Lemon Love</span></h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-7 border-2 border-lemon-100 shadow-sm hover:shadow-xl hover:border-lemon-300 transition-all duration-300 fade-up">
+                    <div class="flex gap-1 mb-4 text-lg">⭐⭐⭐⭐⭐</div>
+                    <p class="text-sm text-slate-500 leading-relaxed mb-6">"Sari lemonnya benar-benar segar! Beda banget sama yang di supermarket. Rasanya asli lemon, tidak encer. Langganan setiap minggu! 💛"</p>
+                    <div class="flex items-center gap-3 pt-5 border-t border-lemon-50"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDxau4u3wxv16DL3oFwUFw8geE3ANNkW-mhwveCSsEslIhj1TX0S-cWGOvfxD1Ko_SmBXjnJ2NNxoP0NJOWyxwqZkvtMBO91m7I9x2FA&s=10" alt="" class="w-11 h-11 rounded-full object-cover ring-2 ring-lemon-200"><div><p class="text-sm font-bold text-slate-800">Ariana Grande</p><p class="text-xs text-slate-400">Ibu Rumah Tangga, Jakarta</p></div></div>
+                </div>
+                <div class="bg-white rounded-2xl p-7 border-2 border-lemon-100 shadow-sm hover:shadow-xl hover:border-lemon-300 transition-all duration-300 fade-up">
+                    <div class="flex gap-1 mb-4 text-lg">⭐⭐⭐⭐⭐</div>
+                    <p class="text-sm text-slate-500 leading-relaxed mb-6">"Pesan jumlah besar untuk café saya. Kualitas konsisten, pengiriman tepat waktu, harga kompetitif. Sangat recommended! 🙌"</p>
+                    <div class="flex items-center gap-3 pt-5 border-t border-lemon-50"><img src="https://static.wikia.nocookie.net/stephenking/images/a/a8/FinnWolfhard.jpg/revision/latest?cb=20251215043649" alt="" class="w-11 h-11 rounded-full object-cover ring-2 ring-lemon-200"><div><p class="text-sm font-bold text-slate-800">Finn Wolfhard</p><p class="text-xs text-slate-400">Pemilik Café, Bandung</p></div></div>
+                </div>
+                <div class="bg-white rounded-2xl p-7 border-2 border-lemon-100 shadow-sm hover:shadow-xl hover:border-lemon-300 transition-all duration-300 fade-up">
+                    <div class="flex gap-1 mb-4 text-lg">⭐⭐⭐⭐⭐</div>
+                    <p class="text-sm text-slate-500 leading-relaxed mb-6">"Lemon Ginger Warm-nya juara! Saat sakit tenggorokan, minum ini langsung lega. Rasanya pas, tidak terlalu manis dan pedas. 🔥"</p>
+                    <div class="flex items-center gap-3 pt-5 border-t border-lemon-50"><img src="https://static.wikia.nocookie.net/disney/images/c/c0/Taylor_Swift.jpg/revision/latest?cb=20231016171955" alt="" class="w-11 h-11 rounded-full object-cover ring-2 ring-lemon-200"><div><p class="text-sm font-bold text-slate-800">Taylor Swift</p><p class="text-xs text-slate-400">Freelancer, Surabaya</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 🟢 GALERI -->
+    <section id="galeri" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-14 fade-up">
+                <div class="inline-flex items-center gap-2 bg-lemon-50 rounded-full px-4 py-2 mb-5 border border-lemon-200"><span class="text-sm">📸</span><span class="text-xs font-bold text-lemon-700 tracking-widest uppercase">Galeri</span></div>
+                <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">Intip Kegiatan di <span class="font-serif italic text-lemon-500"> Gudang Kami</span></h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 fade-up">
+                <div class="gallery-item col-span-2 row-span-2 relative rounded-2xl overflow-hidden cursor-pointer group"><img src="https://www.radarsuara.com/_blog_images/pusat_accecd2d-b7c6-4be0-b1f4-a076abf6ab4a_news.jpeg" alt="" class="gallery-img w-full h-full object-cover aspect-square transition-transform duration-700 img-bright"><div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-lemon-600/80 via-lemon-400/30 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-6"><div><p class="text-white font-bold text-lg">Krat Lemon Segar</p><p class="text-white/80 text-sm">Saat tiba di gudang kami</p></div></div></div>
+                <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer group"><img src="https://plus.unsplash.com/premium_photo-1764099529957-b26ddeaf2a87?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDI0fHx8ZW58MHx8fHx8" alt="" class="gallery-img w-full aspect-square object-cover transition-transform duration-700 img-bright"><div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-lemon-600/80 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-4"><p class="text-white text-sm font-bold">Proses Pencucian</p></div></div>
+                <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer group"><img src="https://plus.unsplash.com/premium_photo-1764099529434-130af35f4f4c?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE3fHx8ZW58MHx8fHx8" alt="" class="gallery-img w-full aspect-square object-cover transition-transform duration-700 img-bright"><div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-lemon-600/80 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-4"><p class="text-white text-sm font-bold">Cold-Pressed</p></div></div>
+                <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer group"><img src="https://sc04.alicdn.com/kf/H4fdf7a7ca5d843dda8c09cdc34fa652cE.jpg" alt="" class="gallery-img w-full aspect-square object-cover transition-transform duration-700 img-bright"><div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-lemon-600/80 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-4"><p class="text-white text-sm font-bold">Lini Pengemasan</p></div></div>
+                <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer group"><img src="https://image.made-in-china.com/202f0j00SZciyIVGrvro/HOWO-Cooling-Van-Freezer-Box-Truck-Fresh-Food-Delivery-Container-Thermo-King-Refrigerator-Truck-Refrigerated-Truck.webp" alt="" class="gallery-img w-full aspect-square object-cover transition-transform duration-700 img-bright"><div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-lemon-600/80 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-4"><p class="text-white text-sm font-bold">Armada Distribusi</p></div></div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 🟢 KONTAK -->
+    <section id="kontak" class="py-24 fresh-gradient leaf-pattern">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="fade-up">
+                    <div class="inline-flex items-center gap-2 bg-white/80 rounded-full px-4 py-2 mb-5 border border-lemon-200"><span class="text-sm">📞</span><span class="text-xs font-bold text-lemon-700 tracking-widest uppercase">Hubungi Kami</span></div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-6 leading-tight">Siap Menjalin <span class="font-serif italic text-lemon-500"> Kerjasama?</span></h2>
+                    <p class="text-base text-slate-500 leading-relaxed mb-10">Jadi reseller, pesan grosir untuk bisnis, atau sekadar tahu lebih lanjut — tim kami siap membantu! 😊</p>
+                    <div class="space-y-5">
+                        <!-- 🟡 EDIT: Alamat, WA, Email, Jam — ganti dengan data asli -->
+                        <div class="flex items-start gap-4 bg-white/70 backdrop-blur-sm rounded-xl p-5 border border-lemon-100"><div class="w-12 h-12 bg-lemon-100 rounded-xl flex items-center justify-center flex-shrink-0"><span class="iconify w-5 h-5 text-lemon-600" data-icon="lucide:map-pin"></span></div><div><p class="text-sm font-bold text-slate-800">Lokasi Gudang</p><p class="text-sm text-slate-400 mt-0.5">Jl. Asrama Cilodong, Pabuaran, Kec. Cibinong, Kab. Bogor, Jawa Barat, 16916</p></div></div>
+                        <div class="flex items-start gap-4 bg-white/70 backdrop-blur-sm rounded-xl p-5 border border-lemon-100"><div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0"><span class="iconify w-5 h-5 text-green-600" data-icon="lucide:phone"></span></div><div><p class="text-sm font-bold text-slate-800">WhatsApp</p><p class="text-sm text-slate-400 mt-0.5">+62 812-3456-7890</p></div></div>
+                        <div class="flex items-start gap-4 bg-white/70 backdrop-blur-sm rounded-xl p-5 border border-lemon-100"><div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0"><iconify-icon icon="mdi:cellphone-android" class="w-5 h-5"></iconify-icon></div><div><p class="text-sm font-bold text-slate-800">Social Media</p><p class="text-sm text-slate-400 mt-0.5">@gudanglemonlove</p></div></div>
+                        <div class="flex items-start gap-4 bg-white/70 backdrop-blur-sm rounded-xl p-5 border border-lemon-100"><div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0"><span class="iconify w-5 h-5 text-purple-500" data-icon="lucide:clock"></span></div><div><p class="text-sm font-bold text-slate-800">Jam Operasional</p><p class="text-sm text-slate-400 mt-0.5">Senin - Minggu: 07.00 - 17.00 WIB</p></div></div>
+                    </div>
+                   <div class="flex gap-3 mt-8">
+                    <!-- Instagram -->
+                    <a href="https://instagram.com/usernamepenjual" target="_blank"
+                    class="w-11 h-11 bg-white border-2 border-lemon-200 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-gradient-to-br hover:from-lemon-500 hover:to-lime-500 hover:border-transparent transition-all duration-300 shadow-sm hover:shadow-lg">
+                        <span class="iconify w-5 h-5" data-icon="lucide:instagram"></span>
+                    </a>
+
+                    <!-- tiktok -->
+                    <a href="https://tiktok.com/usernamepenjual" target="_blank"
+                    class="w-11 h-11 bg-white border-2 border-lemon-200 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-gradient-to-br hover:from-blue-500 hover:to-blue-600 hover:border-transparent transition-all duration-300 shadow-sm hover:shadow-lg">
+                        <iconify-icon icon="mdi:music-note"></iconify-icon>
+                    </a>
+
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/6281234567890" target="_blank"
+                    class="w-11 h-11 bg-white border-2 border-lemon-200 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-gradient-to-br hover:from-green-500 hover:to-green-600 hover:border-transparent transition-all duration-300 shadow-sm hover:shadow-lg">
+                        <span class="iconify w-5 h-5" data-icon="lucide:message-circle"></span>
+                    </a>
+
+                    <!-- YouTube -->
+                    <a href="https://youtube.com/@channelpenjual" target="_blank"
+                    class="w-11 h-11 bg-white border-2 border-lemon-200 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-gradient-to-br hover:from-red-500 hover:to-red-600 hover:border-transparent transition-all duration-300 shadow-sm hover:shadow-lg">
+                        <span class="iconify w-5 h-5" data-icon="lucide:youtube"></span>
+                    </a>
+
+                    </div>
+                </div>
+                <div class="fade-up">
+                    <form id="contact-form" class="bg-white rounded-3xl p-8 md:p-10 border-2 border-lemon-100 shadow-xl shadow-lemon-100/30">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Kirim Pesan 📩</h3>
+                        <p class="text-sm text-slate-400 mb-7">Kami akan merespon dalam waktu 1x24 jam.</p>
+                        <div class="space-y-5">
+                            <div><label class="block text-sm font-semibold text-slate-700 mb-2">Nama Lengkap</label><input type="text" id="form-name" placeholder="Masukkan nama Anda" class="w-full px-4 py-3.5 bg-lemon-50/50 border-2 border-lemon-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-300 focus:outline-none focus:ring-4 focus:ring-lemon-500/10 focus:border-lemon-400 transition-all"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 mb-2">No. WhatsApp</label><input type="tel" id="form-phone" placeholder="08xxxxxxxxxx" class="w-full px-4 py-3.5 bg-lemon-50/50 border-2 border-lemon-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-300 focus:outline-none focus:ring-4 focus:ring-lemon-500/10 focus:border-lemon-400 transition-all"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 mb-2">Keperluan</label><select id="form-purpose" class="w-full px-4 py-3.5 bg-lemon-50/50 border-2 border-lemon-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-4 focus:ring-lemon-500/10 focus:border-lemon-400 transition-all appearance-none"><option value="">Pilih keperluan</option><option value="reseller">Menjadi Reseller</option><option value="grosir">Pemesanan Grosir</option><option value="kerjasama">Kerjasama Bisnis</option><option value="info">Informasi Produk</option><option value="lainnya">Lainnya</option></select></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 mb-2">Pesan</label><textarea id="form-message" rows="4" placeholder="Tulis pesan Anda di sini..." class="w-full px-4 py-3.5 bg-lemon-50/50 border-2 border-lemon-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-300 focus:outline-none focus:ring-4 focus:ring-lemon-500/10 focus:border-lemon-400 transition-all resize-none"></textarea></div>
+                            <button type="submit" class="w-full zesty-gradient text-white font-bold py-4 rounded-2xl transition-all duration-200 shadow-xl shadow-lemon-400/25 hover:shadow-lemon-400/40 hover:scale-[1.02] flex items-center justify-center gap-2 text-base"><span class="iconify w-5 h-5" data-icon="lucide:send"></span>Kirim Pesan</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 🟢 FAQ -->
+    <section class="py-24 bg-white dotted-pattern">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-14 fade-up">
+                <div class="inline-flex items-center gap-2 bg-lemon-50 rounded-full px-4 py-2 mb-5 border border-lemon-200"><span class="text-sm">❓</span><span class="text-xs font-bold text-lemon-700 tracking-widest uppercase">FAQ</span></div>
+                <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Pertanyaan <span class="font-serif italic text-lemon-500">Umum</span></h2>
+            </div>
+            <div class="space-y-4 fade-up" id="faq-container">
+                <div class="faq-item bg-lemon-50/50 rounded-2xl border-2 border-lemon-100 overflow-hidden hover:border-lemon-300 transition-all"><button class="faq-btn w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)"><span class="text-sm font-bold text-slate-800 pr-4">🍋 Apakah minuman lemon bisa tahan berapa lama?</span><div class="w-8 h-8 bg-lemon-100 rounded-lg flex items-center justify-center flex-shrink-0"><span class="iconify w-4 h-4 text-lemon-600 faq-icon transition-transform duration-300" data-icon="lucide:plus"></span></div></button><div class="faq-answer hidden px-6 pb-6"><p class="text-sm text-slate-500 leading-relaxed">Sari Lemon segar bertahan 3 bulan di suhu ruang (20-25°C). Setiap kemasan mencantumkan tanggal produksi dan expired date.</p></div></div>
+                <div class="faq-item bg-lemon-50/50 rounded-2xl border-2 border-lemon-100 overflow-hidden hover:border-lemon-300 transition-all"><button class="faq-btn w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)"><span class="text-sm font-bold text-slate-800 pr-4">📦 Apakah bisa pesan dalam jumlah besar untuk acara?</span><div class="w-8 h-8 bg-lemon-100 rounded-lg flex items-center justify-center flex-shrink-0"><span class="iconify w-4 h-4 text-lemon-600 faq-icon transition-transform duration-300" data-icon="lucide:plus"></span></div></button><div class="faq-answer hidden px-6 pb-6"><p class="text-sm text-slate-500 leading-relaxed">Tentu! Minimal 50 botol dengan harga khusus. Untuk event besar bisa hingga ribuan botol. Hubungi minimal 3 hari sebelum acara.</p></div></div>
+                <div class="faq-item bg-lemon-50/50 rounded-2xl border-2 border-lemon-100 overflow-hidden hover:border-lemon-300 transition-all"><button class="faq-btn w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)"><span class="text-sm font-bold text-slate-800 pr-4">🚚 Area pengiriman mencakup mana saja?</span><div class="w-8 h-8 bg-lemon-100 rounded-lg flex items-center justify-center flex-shrink-0"><span class="iconify w-4 h-4 text-lemon-600 faq-icon transition-transform duration-300" data-icon="lucide:plus"></span></div></button><div class="faq-answer hidden px-6 pb-6"><p class="text-sm text-slate-500 leading-relaxed">Jawa Barat (Bandung, Jakarta, Bekasi, Bogor, Depok) same day/next day. Luar Jawa Barat menggunakan packaging khusus.</p></div></div>
+                <div class="faq-item bg-lemon-50/50 rounded-2xl border-2 border-lemon-100 overflow-hidden hover:border-lemon-300 transition-all"><button class="faq-btn w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)"><span class="text-sm font-bold text-slate-800 pr-4">🤝 Bagaimana cara menjadi reseller Gudang Lemon Love?</span><div class="w-8 h-8 bg-lemon-100 rounded-lg flex items-center justify-center flex-shrink-0"><span class="iconify w-4 h-4 text-lemon-600 faq-icon transition-transform duration-300" data-icon="lucide:plus"></span></div></button><div class="faq-answer hidden px-6 pb-6"><p class="text-sm text-slate-500 leading-relaxed">Minimal order 24 botol/pengiriman, punya ruang penyimpanan yang cukup, ikut SOP penyimpanan. Margin keuntungan 30-40%.</p></div></div>
+                <div class="faq-item bg-lemon-50/50 rounded-2xl border-2 border-lemon-100 overflow-hidden hover:border-lemon-300 transition-all"><button class="faq-btn w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)"><span class="text-sm font-bold text-slate-800 pr-4">📊 Bagaimana cara cek stok terbaru?</span><div class="w-8 h-8 bg-lemon-100 rounded-lg flex items-center justify-center flex-shrink-0"><span class="iconify w-4 h-4 text-lemon-600 faq-icon transition-transform duration-300" data-icon="lucide:plus"></span></div></button><div class="faq-answer hidden px-6 pb-6"><p class="text-sm text-slate-500 leading-relaxed">Data stok di website kami update setiap awal bulan. Untuk info real-time harian, hubungi admin via WhatsApp.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 🟢 FOOTER -->
+    <footer class="bg-slate-900 text-white pt-20 pb-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-6"><div class="w-11 h-11 zesty-gradient rounded-xl flex items-center justify-center shadow-lg"><span class="text-xl">🍋</span></div><div><span class="text-lg font-bold text-white">Gudang Lemon</span><span class="text-lg font-bold text-lemon-400"> Love</span></div></div>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-6">Gudang pengolahan lemon terpadu. Kesegaran lemon dalam setiap tetesan minuman premium. 🌱</p>
+                    <div class="flex gap-3">
+                         <!-- Instagram -->
+                    <a href="https://instagram.com/usernamepenjual" target="_blank"
+                    class="w-11 h-11 bg-white border-2 border-lemon-200 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-gradient-to-br hover:from-lemon-500 hover:to-lime-500 hover:border-transparent transition-all duration-300 shadow-sm hover:shadow-lg">
+                        <span class="iconify w-5 h-5" data-icon="lucide:instagram"></span>
+                    </a>
+
+                    <!-- tiktok -->
+                    <a href="https://tiktok.com/usernamepenjual" target="_blank"
+                    class="w-11 h-11 bg-white border-2 border-lemon-200 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-gradient-to-br hover:from-blue-500 hover:to-blue-600 hover:border-transparent transition-all duration-300 shadow-sm hover:shadow-lg">
+                        <iconify-icon icon="mdi:music-note"></iconify-icon>
+                    </a>
+
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/6281234567890" target="_blank"
+                    class="w-11 h-11 bg-white border-2 border-lemon-200 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-gradient-to-br hover:from-green-500 hover:to-green-600 hover:border-transparent transition-all duration-300 shadow-sm hover:shadow-lg">
+                        <span class="iconify w-5 h-5" data-icon="lucide:message-circle"></span>
+                    </a>
+                    </div>
+                </div>
+                <div><h4 class="text-sm font-bold text-white mb-6">Navigasi</h4><ul class="space-y-3"><li><a href="#beranda" class="text-sm text-slate-400 hover:text-lemon-400 transition-colors"> > Beranda</a></li><li><a href="#tentang" class="text-sm text-slate-400 hover:text-lemon-400 transition-colors"> > Tentang Kami</a></li><li><a href="#stok" class="text-sm text-slate-400 hover:text-lemon-400 transition-colors"> > Stok Gudang</a></li><li><a href="#produk" class="text-sm text-slate-400 hover:text-lemon-400 transition-colors"> > Produk</a></li><li><a href="#galeri" class="text-sm text-slate-400 hover:text-lemon-400 transition-colors"> > Galeri</a></li></ul></div>
+                <!-- Legalitas -->
+<div>
+    <h4 class="text-sm font-bold text-white mb-6 uppercase tracking-wider">
+        Legalitas
+    </h4>
+
+    <ul class="space-y-4">
+        <li class="flex justify-between text-sm">
+            <span class="text-slate-400"> > BPOM</span>
+            <span class="text-white font-medium">MD 267813901234</span>
+        </li>
+
+        <li class="flex justify-between text-sm">
+            <span class="text-slate-400"> > Halal</span>
+            <span class="text-white font-medium">BPJPH-0123456789</span>
+        </li>
+
+        <li class="flex justify-between text-sm">
+            <span class="text-slate-400"> > NIB:</span>
+            <span class="text-white font-medium">1234567890123</span>
+        </li>
+
+        <li class="flex justify-between text-sm">
+            <span class="text-slate-400"> > ISO</span>
+            <span class="text-white font-medium">22000:2018</span>
+        </li>
+    </ul>
+</div>
+
+<!-- Jam Operasional -->
+<div>
+    <h4 class="text-sm font-bold text-white mb-6 uppercase tracking-wider">
+        Jam Operasional
+    </h4>
+
+    <div class="space-y-4">
+
+        <div class="flex justify-between text-sm">
+            <span class="text-slate-400">Senin - Jumat</span>
+            <span class="text-white">08.00 - 17.00</span>
+        </div>
+
+        <div class="flex justify-between text-sm">
+            <span class="text-slate-400">Sabtu</span>
+            <span class="text-white">08.00 - 12.00</span>
+        </div>
+
+        <div class="flex justify-between text-sm">
+            <span class="text-slate-400">Minggu</span>
+            <span class="text-red-400">Tutup</span>
+        </div>
+
+        <div class="pt-4 border-t border-slate-800">
+            <div class="flex items-center gap-2 mb-3">
+                <span class="iconify text-green-400"
+                    data-icon="lucide:phone"></span>
+                <span class="text-sm text-slate-300">
+                    +62 812-3456-7890
+                </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <span class="iconify text-lemon-400"
+                    data-icon="lucide:mail"></span>
+                <span class="text-sm text-slate-300">
+                    order@gudanglemon.com
+                </span>
+            </div>
+        </div>
+
+    </div>
+</div>
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-slate-500">© 2026 Gudang Lemon Love. Seluruh hak cipta dilindungi.</p>
+                <div class="flex items-center gap-6"><a href="#" class="text-xs text-slate-500 hover:text-lemon-400 transition-colors">Kebijakan Privasi</a><a href="#" class="text-xs text-slate-500 hover:text-lemon-400 transition-colors">Syarat & Ketentuan</a></div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- 🟢 FLOATING BUTTONS -->
+    <a href="https://wa.me/6281234567890" target="_blank" class="fixed bottom-6 left-6 z-50 w-16 h-16 bg-green-500 hover:bg-green-600 rounded-2xl flex items-center justify-center shadow-xl shadow-green-500/30 transition-all duration-200 hover:scale-110 hover:shadow-green-500/50 group">
+        <span class="iconify w-8 h-8 text-white" data-icon="lucide:message-circle"></span>
+        <span class="absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs font-medium px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Chat WhatsApp</span>
+    </a>
+    <button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-6 right-6 z-50 w-12 h-12 zesty-gradient text-white rounded-2xl flex items-center justify-center shadow-xl shadow-lemon-400/30 transition-all duration-200 hover:scale-110 opacity-0 translate-y-4 pointer-events-none">
+        <span class="iconify w-5 h-5" data-icon="lucide:arrow-up"></span>
+    </button>
+
+
+    <!-- 🟢 JAVASCRIPT -->
+    <script>
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        let menuOpen = false;
+        mobileMenuBtn.addEventListener('click', () => { menuOpen = !menuOpen; mobileMenu.classList.toggle('hidden'); });
+        document.querySelectorAll('.mobile-link').forEach(link => { link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); menuOpen = false; }); });
+
+        // Navbar + Back to top
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) navbar.classList.add('nav-scrolled'); else navbar.classList.remove('nav-scrolled');
+            if (window.scrollY > 600) { backToTop.classList.remove('opacity-0','translate-y-4','pointer-events-none'); backToTop.classList.add('opacity-100','translate-y-0'); }
+            else { backToTop.classList.add('opacity-0','translate-y-4','pointer-events-none'); backToTop.classList.remove('opacity-100','translate-y-0'); }
+        });
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }); }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Counter
+        const counterObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { const c = entry.target, target = parseInt(c.dataset.target), duration = 2000, inc = target / (duration / 16); let cur = 0; const update = () => { cur += inc; if (cur < target) { c.textContent = Math.ceil(cur).toLocaleString('id-ID'); requestAnimationFrame(update); } else c.textContent = target.toLocaleString('id-ID') + '+'; }; update(); counterObserver.unobserve(c); } }); }, { threshold: 0.5 });
+        document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+        // ===== Progress Bar Animation =====
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bars = entry.target.querySelectorAll('.progress-fill');
+                    bars.forEach(bar => {
+                        const width = bar.getAttribute('data-width');
+                        setTimeout(() => { bar.style.width = width + '%'; }, 200);
+                    });
+                    progressObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+        document.querySelectorAll('#stok').forEach(el => progressObserver.observe(el));
+
+        // Product filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => { b.classList.remove('zesty-gradient','text-white','active','shadow-md','shadow-lemon-300/25'); b.classList.add('bg-white','text-slate-600','border-2','border-lemon-200'); });
+                btn.classList.add('zesty-gradient','text-white','active','shadow-md','shadow-lemon-300/25'); btn.classList.remove('bg-white','text-slate-600','border-2','border-lemon-200');
+                const filter = btn.dataset.filter;
+                productCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) { card.style.display = ''; card.style.opacity = '0'; card.style.transform = 'translateY(20px)'; setTimeout(() => { card.style.transition = 'opacity 0.4s ease, transform 0.4s ease'; card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, 50); }
+                    else card.style.display = 'none';
+                });
+            });
+        });
+
+        // FAQ
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item'), answer = item.querySelector('.faq-answer'), icon = item.querySelector('.faq-icon');
+            const isOpen = !answer.classList.contains('hidden');
+            document.querySelectorAll('.faq-answer').forEach(a => a.classList.add('hidden'));
+            document.querySelectorAll('.faq-icon').forEach(i => { i.setAttribute('data-icon', 'lucide:plus'); i.style.transform = 'rotate(0deg)'; });
+            if (!isOpen) { answer.classList.remove('hidden'); icon.setAttribute('data-icon', 'lucide:minus'); icon.style.transform = 'rotate(180deg)'; }
+        }
+
+        // Toast
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container'), toast = document.createElement('div');
+            const bg = type === 'success' ? 'bg-lime-500' : type === 'error' ? 'bg-red-500' : 'bg-lemon-500';
+            const icon = type === 'success' ? 'lucide:check-circle' : type === 'error' ? 'lucide:alert-circle' : 'lucide:shopping-bag';
+            toast.className = `toast ${bg} text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 min-w-[300px]`;
+            toast.innerHTML = `<span class="iconify w-5 h-5 flex-shrink-0" data-icon="${icon}"></span><span class="text-sm font-semibold">${message}</span>`;
+            container.appendChild(toast); setTimeout(() => toast.remove(), 3000);
+        }
+
+        function addToCart(name) { showToast(`${name} ditambahkan! 🍋`, 'cart'); }
+
+        // Form
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('form-name').value.trim();
+            const phone = document.getElementById('form-phone').value.trim();
+            const purpose = document.getElementById('form-purpose').value;
+            const message = document.getElementById('form-message').value.trim();
+            if (!name || !phone || !purpose || !message) { showToast('Harap isi semua field! ⚠️', 'error'); return; }
+            if (!/^08\d{8,12}$/.test(phone)) { showToast('Format nomor WA tidak valid! 📱', 'error'); return; }
+            showToast('Pesan berhasil dikirim! Kami akan segera hubungi Anda ✅', 'success');
+            this.reset();
+        });
+    </script>
+    <script>
+    <div id="cart" class="fixed right-5 top-5 bg-white p-4 rounded-xl shadow-lg w-64 z-50">
+        <h3 class="font-bold mb-2">Keranjang</h3>
+        <ul id="cart-items"></ul>
+        <p id="total-price" class="mt-2 font-semibold">Total: Rp 0</p>
+        <button onclick="checkoutWA()" class="mt-3 bg-green-500 text-white px-3 py-2 rounded w-full">
+            Pesan via WhatsApp
+        </button>
+    </div>
+    </script>
+
+    <!-- 🛒 CART ICON -->
+<div onclick="toggleCart()" class="fixed bottom-6 right-6 z-50 cursor-pointer">
+  <div class="relative">
+    <div class="w-14 h-14 bg-lemon-500 rounded-full flex items-center justify-center shadow-lg">
+      <span class="iconify text-white text-2xl" data-icon="lucide:shopping-cart"></span>
+    </div>
+
+    <!-- 🔴 BADGE -->
+    <span id="cart-count" 
+    class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+      0
+    </span>
+  </div>
+</div>
+
+<!-- 🪟 CART POPUP -->
+<div id="cart-popup" 
+class="fixed top-0 right-0 translate-x-full w-80 h-full bg-white shadow-xl z-50 transition-transform duration-300 p-5">
+
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-lg font-bold">Keranjang</h2>
+    <button onclick="toggleCart()">✖</button>
+  </div>
+
+  <ul id="cart-items" class="space-y-3"></ul>
+
+  <p id="total-price" class="mt-4 font-semibold">Total: Rp 0</p>
+
+  <button onclick="checkoutWA()" 
+  class="mt-4 w-full bg-green-500 text-white py-2 rounded-lg">
+    Pesan via WhatsApp
+  </button>
+</div>
+
+<script>
+let cart = [];
+
+function toggleCart() {
+  const popup = document.getElementById("cart-popup");
+  popup.classList.toggle("translate-x-full");
+}
+
+function updateCartCount() {
+  const count = document.getElementById("cart-count");
+  let total = 0;
+  cart.forEach(item => total += item.qty);
+  count.innerText = total;
+}
+
+function addToCart(name, sizeId = null, fixedPrice = null) {
+  let size = "";
+  let price = 0;
+
+  if (sizeId) {
+    const value = document.getElementById(sizeId).value;
+    const split = value.split("-");
+    size = split[0];
+    price = parseInt(split[1]);
+  } else {
+    size = "-";
+    price = fixedPrice;
+  }
+
+  const existing = cart.find(item => item.name === name && item.size === size);
+
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ name, size, price, qty: 1 });
+  }
+
+  renderCart();
+  updateCartCount();
+}
+
+function renderCart() {
+  const cartBox = document.getElementById("cart-items");
+  const totalText = document.getElementById("total-price");
+
+  cartBox.innerHTML = "";
+  let total = 0;
+
+  cart.forEach((item, i) => {
+    total += item.price * item.qty;
+
+    cartBox.innerHTML += `
+      <li class="border-b pb-2">
+        <div class="font-semibold">${item.name}</div>
+        <div class="text-sm text-gray-500">${item.size}</div>
+        <div class="flex justify-between items-center mt-1">
+          <span>Rp ${item.price} x ${item.qty}</span>
+          <div>
+            <button onclick="changeQty(${i}, 1)">+</button>
+            <button onclick="changeQty(${i}, -1)">-</button>
+          </div>
+        </div>
+      </li>
+    `;
+  });
+
+  totalText.innerText = "Total: Rp " + total;
+}
+
+function changeQty(index, change) {
+  cart[index].qty += change;
+
+  if (cart[index].qty <= 0) {
+    cart.splice(index, 1);
+  }
+
+  renderCart();
+  updateCartCount();
+}
+
+function checkoutWA() {
+  if (cart.length === 0) {
+    alert("Keranjang kosong!");
+    return;
+  }
+
+  let message = "Halo, saya ingin memesan:%0A%0A";
+
+  cart.forEach(item => {
+    message += `- ${item.name} (${item.size}) x${item.qty}%0A`;
+  });
+
+  message += "%0ATerima kasih.";
+
+  const phone = "6281234567890"; // GANTI
+  window.open(`https://wa.me/${phone}?text=${message}`, "_blank");
+}
+</script>
+
+<script>
+
+function updatePriceSariLemon() {
+  const select = document.getElementById("size-sari-lemon").value;
+
+  const [size, price] = select.split("-");
+
+  // update harga
+  document.getElementById("price-sari-lemon").innerText = "Rp " + (price / 1000) + "K";
+
+  // update label size
+  document.getElementById("size-label-sari-lemon").innerText = "/" + size;
+}
+
+</script>
+
+</body>
+</html>
